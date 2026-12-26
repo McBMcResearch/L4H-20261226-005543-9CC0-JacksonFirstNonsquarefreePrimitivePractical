@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one do not qualify, and two is allowed as the smallest prime.",
+      "clause": "prime",
+      "conclusion": "Only prime exponents can satisfy the qualifying predicate, as in the source name.",
+      "definitions": "Nat.Prime is ordinary positive natural primality, which excludes zero and one.",
+      "dependencies": "The target uses the standard natural primality predicate from Mathlib.",
+      "hypotheses": "Primality is conjoined with primitive practicality as a separate requirement.",
+      "nonvacuity": "The exponent two gives two, which is practical and squarefree.",
+      "quantifiers": "The exponent ranges over natural numbers and qualification requires Nat.Prime of that exponent.",
+      "scope_and_credit": "The prime restriction is from Jackson’s A401476 revision ten, line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three prime exponents give the three values two, six, and thirty.",
+      "clause": "value",
+      "conclusion": "The primality and practical-number conditions attach to the exponent and the corresponding value respectively.",
+      "definitions": "The value is the power of two at that exponent minus the natural number two.",
+      "dependencies": "Standard natural exponentiation and subtraction suffice with the prime lower bound.",
+      "hypotheses": "A prime exponent is at least two, so the natural subtraction is exact.",
+      "nonvacuity": "The exponent five gives thirty, the value in Jackson’s explicit example.",
+      "quantifiers": "Each qualifying prime exponent specifies one natural value with no choices.",
+      "scope_and_credit": "The expression comes from Jackson’s A401476 lines five and ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to two the singleton subsets containing one or two realize the whole required range.",
+      "clause": "practical",
+      "conclusion": "The conclusion for every t is a representation by distinct positive divisors of m.",
+      "definitions": "A finite subset of positive divisors uses each divisor at most once and has sum t.",
+      "dependencies": "Nat.divisors and Finset.sum implement the positive divisor set and its finite subset sums.",
+      "hypotheses": "Positivity of m is required. Zero need not be tested because the empty subset realizes it.",
+      "nonvacuity": "The example at m equal to thirty was checked independently in Lean by enumerating divisor subsets.",
+      "quantifiers": "The condition quantifies over all natural t from one through the positive input m.",
+      "scope_and_credit": "A005153 revision 300 line six and Qwer2077’s pinned Lean definition agree with this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Squarefree thirty passes vacuously, while practical 126 fails because 126 divided by three gives practical 42.",
+      "clause": "primitive",
+      "conclusion": "The input remains eligible only if none of the tested quotients is practical.",
+      "definitions": "Deleting a copy of q uses exact natural division and the same practical-number predicate.",
+      "dependencies": "The definition depends on the practical predicate, standard primality and natural divisibility.",
+      "hypotheses": "A prime with multiplicity one requires no test. A repeated prime gives a positive quotient.",
+      "nonvacuity": "Thirty is practical and squarefree, so the stronger predicate has independently checked examples.",
+      "quantifiers": "The condition checks every prime q whose square divides the positive practical input.",
+      "scope_and_credit": "A267124 revision 81 line five and Qwer2077’s pinned IsPrimitivePractical definition supply the repeated prime test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent five the value thirty is squarefree, while at 103 the value has the square factor nine.",
+      "clause": "square",
+      "conclusion": "The least-exponent comparison excludes all squarefree values, even when they qualify.",
+      "definitions": "For a positive integer, nonsquarefree is precisely the existence of a prime square divisor.",
+      "dependencies": "Nat.Prime and natural divisibility implement the prime-square witness without assuming a factorization procedure.",
+      "hypotheses": "The witness is an extra conjunct alongside qualification and preserves the universal deletion test.",
+      "nonvacuity": "Two to the sixth equals one modulo nine, and 103 equals one modulo six, yielding the required square divisor.",
+      "quantifiers": "At a given exponent there must exist a natural prime q whose square divides the value.",
+      "scope_and_credit": "The extra square-divisor condition is Jackson’s nonsquarefree requirement at A401476 line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At 103 only three is repeated in the independently checked factorization. The quotient by three is nonpractical.",
+      "clause": "attained",
+      "conclusion": "The first conjunct requires the candidate minimum to be an actual eligible exponent.",
+      "definitions": "The combined predicate asserts prime exponent, primitive practicality and a prime square divisor.",
+      "dependencies": "The statement asserts attainment directly. The independent finite check uses the prime-gap criterion in A005153 line eight.",
+      "hypotheses": "At 103 the input must pass the practical test and every repeated-prime quotient must fail.",
+      "nonvacuity": "The complete factor-gap replay finds that the value at 103 passes while its quotient by three fails.",
+      "quantifiers": "The witness exponent is fixed at 103 rather than asserted only to exist.",
+      "scope_and_credit": "The exponent 103 is Jackson’s observation in revision two and current revision ten line eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent 89 qualifies, but its value is squarefree and cannot contradict leastness.",
+      "clause": "least",
+      "conclusion": "The lower-range exclusion and attainment together prove exactly the claimed least exponent.",
+      "definitions": "A failed qualification or a squarefree value each suffices to exclude an exponent below the bound.",
+      "dependencies": "The comparison uses natural order and the repeated-qualification predicate already checked above.",
+      "hypotheses": "Nonprime exponents require no extra outer condition because primality is already in the predicate.",
+      "nonvacuity": "The independent replay finds nine qualifying smaller primes, each with a squarefree value.",
+      "quantifiers": "Every natural p strictly below 103 is required to fail the combined predicate.",
+      "scope_and_credit": "The universal exclusion gives the full meaning of first in Jackson’s line-eight claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83abf18c6fa6d6c82f1b9b5be966cfaca1e5e8baebed263a1f1dedfe72e50955",
+  "repository": "lean4human/L4H-20261226-005543-9CC0-JacksonFirstNonsquarefreePrimitivePractical",
+  "reviewer_operation": "site-review-UamvVQi-mHWUzeYTdisQppEdJ4WrqzcGvBLDJ7WuxvI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A401476 line eight identifies 103 as first. The Lean target asserts eligibility of 103 and excludes every smaller exponent. In the independent factor-gap replay all nine earlier qualifying exponents were squarefree and the only repeated prime at 103 was three. The quotient by three fails the practical-number comparison. The condition is distinct from the initial exponent list, which does not distinguish squarefree and nonsquarefree values.",
+  "source_digest": "fda9e5d98b48c52768332d1276f117b0e3ff981c63c671f3f76ef12680d5864b",
+  "target_id": "proposition"
+}

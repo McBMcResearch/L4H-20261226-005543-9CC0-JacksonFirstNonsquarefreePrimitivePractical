@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "p prime",
+      "id": "prime",
+      "lean_fragment": "p.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2^p - 2",
+      "id": "value",
+      "lean_fragment": "2 ^ p - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "practical",
+      "id": "practical",
+      "lean_fragment": "∃ s : Finset ℕ, s ⊆ m.divisors ∧ ∑ d ∈ s, d = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "primitive practical",
+      "id": "primitive",
+      "lean_fragment": "jacksonPractical m ∧ ∀ q : ℕ, q.Prime → q ^ 2 ∣ m → ¬ jacksonPractical (m / q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nonsquarefree",
+      "id": "square",
+      "lean_fragment": "∃ q : ℕ, q.Prime ∧ q ^ 2 ∣ 2 ^ p - 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p = 103",
+      "id": "attained",
+      "lean_fragment": "jacksonRepeated 103",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first nonsquarefree",
+      "id": "least",
+      "lean_fragment": "∀ p : ℕ, p < 103 → ¬ jacksonRepeated p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0c5fef8bca00c8f4cd0ef65d86731e96ef5b289c",
+  "reading": {
+    "en": {
+      "contribution": "This identifies the first qualifying exponent for which the extra condition has to be tested on a nonempty set of primes.",
+      "credit": "Frank M Jackson made this observation in the second revision. He also supplied the program linked in the entry.",
+      "motivation": "When prime factors repeat, each permitted division is a genuine extra test. Where does the first example passing all the tests occur?",
+      "statement": "The least prime $p$ for which $2^p-2$ is primitive practical and divisible by the square of some prime is $103$.",
+      "title": "The first nonsquarefree primitive practical value at a prime exponent"
+    },
+    "zh": {
+      "contribution": "这项结果给出第一个需要实际检验至少一个商且满足条件的素数指数。",
+      "credit": "Frank M Jackson 在第二版记录了这一观察，并提供了条目所链接的程序。",
+      "motivation": "有重复素因子时，必须逐一检验相应的商。第一个通过全部检验的例子出现在哪里？",
+      "statement": "使 $2^p-2$ 既为本原实用数又能被某个素数的平方整除的最小素数 $p$ 是 $103$。",
+      "title": "素数指数下首个含平方因子的本原实用数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-005543-9CC0-JacksonFirstNonsquarefreePrimitivePractical",
+  "review_scope": {
+    "boundary_cases": "The repeated prime is tested on the exponential value. Minimality ranges over all smaller natural numbers with primality included in the predicate.",
+    "correspondence": {
+      "conclusion": "The specified exponent qualifies and has a repeated prime factor in its value. Every smaller exponent fails at least one of the requirements.",
+      "correspondence": "The sum over a finite subset uses each divisor at most once. The universal test divides by a single copy of each prime whose square divides the value. The exponent predicate includes primality, so subtraction has no truncation at eligible inputs.",
+      "definitions": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+      "hypotheses": "A positive integer $m$ is practical if each integer from $1$ to $m$ is a sum of distinct positive divisors of $m$. It is primitive practical if it is practical and, for each prime $q$ with $q^2\\mid m$, the quotient $m/q$ is not practical. This last condition holds automatically when $m$ is squarefree.",
+      "reviewer": "site-review-UamvVQi-mHWUzeYTdisQppEdJ4WrqzcGvBLDJ7WuxvI",
+      "scope": "The repeated prime is tested on the exponential value. Minimality ranges over all smaller natural numbers with primality included in the predicate.",
+      "source_statement": "The least prime $p$ for which $2^p-2$ is primitive practical and divisible by the square of some prime is $103$."
+    },
+    "dependencies": "Natural powers, prime numbers, positive divisors and sums over finite sets.",
+    "domains": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+    "nonvacuity": "Exponent five gives thirty, as in the example in the entry.",
+    "preparer": "site-publication-0c5fef8bca00c8f4cd0ef65d86731e96ef5b289c",
+    "reviewer": "site-review-UamvVQi-mHWUzeYTdisQppEdJ4WrqzcGvBLDJ7WuxvI",
+    "source_sha256": "fda9e5d98b48c52768332d1276f117b0e3ff981c63c671f3f76ef12680d5864b",
+    "target_digest": "df9b523629d4fd8ab41f316cadfed1098d1cd8132aa712edc126964cf93bc6e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frank M Jackson"
+    ],
+    "locator": "Frank M Jackson, OEIS A401476, revision ten, line eight, least exponent yielding a nonsquarefree primitive practical value.",
+    "path": "README.md",
+    "prior_credit": "Frank M Jackson made this observation in the second revision. He also supplied the program linked in the entry.",
+    "revision": "0c5fef8bca00c8f4cd0ef65d86731e96ef5b289c",
+    "sha256": "fda9e5d98b48c52768332d1276f117b0e3ff981c63c671f3f76ef12680d5864b"
+  },
+  "source_digest": "fda9e5d98b48c52768332d1276f117b0e3ff981c63c671f3f76ef12680d5864b",
+  "sources": {
+    "README.md": {
+      "sha256": "fda9e5d98b48c52768332d1276f117b0e3ff981c63c671f3f76ef12680d5864b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef jacksonPractical (m : ℕ) : Prop :=\n  0 < m ∧ ∀ t : ℕ, 1 ≤ t → t ≤ m →\n    ∃ s : Finset ℕ, s ⊆ m.divisors ∧ ∑ d ∈ s, d = t\n\ndef jacksonPrimitive (m : ℕ) : Prop :=\n  jacksonPractical m ∧ ∀ q : ℕ, q.Prime → q ^ 2 ∣ m → ¬ jacksonPractical (m / q)\n\ndef jacksonExponent (p : ℕ) : Prop :=\n  p.Prime ∧ jacksonPrimitive (2 ^ p - 2)\n\ndef jacksonRepeated (p : ℕ) : Prop :=\n  jacksonExponent p ∧ ∃ q : ℕ, q.Prime ∧ q ^ 2 ∣ 2 ^ p - 2\n\ndef wishpool_target_prop : Prop :=\n  jacksonRepeated 103 ∧ ∀ p : ℕ, p < 103 → ¬ jacksonRepeated p\n",
+    "state": "preparing",
+    "target_digest": "df9b523629d4fd8ab41f316cadfed1098d1cd8132aa712edc126964cf93bc6e0"
+  },
+  "target_id": "proposition"
+}
